@@ -1,7 +1,7 @@
 {
   "name": "current",
   "displayName": "Current",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find the documents your accountant needs and submit them to Current.",
   "author": {
     "name": "Current"
