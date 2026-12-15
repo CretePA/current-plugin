@@ -1,6 +1,6 @@
 # Release checklist
 
-The packages use `https://app.current.co/mcp/portal`.
+The packages use `https://clients.current.co/mcp/portal`.
 
 ## Before submission
 
@@ -87,6 +87,12 @@ fallback when a host cannot upload. Do not use a Codex upload as evidence of a
 Claude upload.
 
 Upload the recording and set `walkthrough_url`. A script is not test evidence.
+
+## Release notes: 0.1.1
+
+ChatGPT and Claude now connect to the client portal at
+`https://clients.current.co/mcp/portal`. Reconnect Current to authorize the new
+OAuth resource. Earlier sign-in and upload results apply to the previous host.
 
 ## Release notes: 0.1.0
 

@@ -86,8 +86,9 @@ def probe():
         with urlopen(request, timeout=20) as response:
             raise ValueError(f'Unauthenticated MCP request unexpectedly returned {response.status}')
     except HTTPError as error:
-        if error.code != 401 or 'resource_metadata' not in error.headers.get('WWW-Authenticate', ''):
-            raise ValueError('MCP must return 401 with OAuth resource metadata') from error
+        challenge = error.headers.get('WWW-Authenticate', '')
+        if error.code != 401 or f'resource_metadata="{discovery}"' not in challenge:
+            raise ValueError('MCP must return 401 with the configured portal OAuth metadata URL') from error
     print('Public OAuth discovery and unauthenticated MCP challenge passed; authenticated E2E still required')
 
 
